@@ -141,7 +141,7 @@ async function ProductContent({ params }) {
       key: "description",
       label: "Description",
       content: (
-        <div className="grid gap-10 lg:grid-cols-[1.6fr_1fr]">
+        <div className="grid grid-cols-1 gap-10 lg:grid-cols-[minmax(0,1.6fr)_minmax(0,1fr)]">
           <div
             className="prose-content"
             dangerouslySetInnerHTML={{ __html: sanitizeHtml(product.description || `<p>${product.shortDescription || ""}</p>`) }}
@@ -167,8 +167,8 @@ async function ProductContent({ params }) {
                 <tbody>
                   {specRows.map((s, i) => (
                     <tr key={i} className="border-b border-[#e8e8e8] last:border-0">
-                      <th className="w-1/3 bg-[#f9fafb] px-5 py-3.5 text-left font-semibold text-ink">{s.name}</th>
-                      <td className="px-5 py-3.5 text-ink-soft">{s.value}</td>
+                      <th className="w-1/3 bg-[#f9fafb] px-3 py-3.5 text-left font-semibold wrap-anywhere text-ink sm:px-5">{s.name}</th>
+                      <td className="px-3 py-3.5 wrap-anywhere text-ink-soft sm:px-5">{s.value}</td>
                     </tr>
                   ))}
                 </tbody>
@@ -181,7 +181,7 @@ async function ProductContent({ params }) {
       key: "reviews",
       label: `Reviews (${product.ratingCount || 0})`,
       content: (
-        <div className="grid gap-10 lg:grid-cols-[1fr_1.1fr]">
+        <div className="grid grid-cols-1 gap-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)]">
           <div>
             {product.ratingCount > 0 && (
               <div className="mb-6 flex items-center gap-5 border border-[#e8e8e8] bg-white p-5">
@@ -239,7 +239,7 @@ async function ProductContent({ params }) {
         </nav>
       </div>
 
-      <section className="container-x grid gap-10 py-10 lg:grid-cols-2 lg:gap-16 lg:py-14">
+      <section className="container-x grid grid-cols-1 gap-10 py-10 lg:grid-cols-2 lg:gap-16 lg:py-14">
         <div className="lg:sticky lg:top-28 lg:self-start">
           <ProductGallery images={product.images} name={product.name} />
         </div>
